@@ -9,7 +9,11 @@ dependencies = [
  "__MOD__-core",
  "amm-client",
  "amm-core",
+<<<<<<< Updated upstream
  "amml-sdk",
+=======
+ "amml-api 26.70.1",
+>>>>>>> Stashed changes
  "curia",
  "hcl-rs",
 ]
@@ -35,20 +39,35 @@ dependencies = [
 
 [[package]]
 name = "amm-abi"
+<<<<<<< Updated upstream
 version = "26.63.4"
 source = "git+https://github.com/Alaydriem/amml-modmanager.git?tag=26.63.4#4898976a6fd4579644890e73c8a935f43ba037e8"
 dependencies = [
  "amm-core",
+=======
+version = "26.70.0"
+dependencies = [
+ "amm-core",
+ "amml-api 26.70.0",
+>>>>>>> Stashed changes
  "bytemuck",
 ]
 
 [[package]]
 name = "amm-client"
+<<<<<<< Updated upstream
 version = "26.63.4"
 source = "git+https://github.com/Alaydriem/amml-modmanager.git?tag=26.63.4#4898976a6fd4579644890e73c8a935f43ba037e8"
 dependencies = [
  "amm-abi",
  "amm-core",
+=======
+version = "26.70.0"
+dependencies = [
+ "amm-abi",
+ "amm-core",
+ "amml-api 26.70.0",
+>>>>>>> Stashed changes
  "curia",
  "hcl-rs",
  "serde",
@@ -59,10 +78,17 @@ dependencies = [
 
 [[package]]
 name = "amm-core"
+<<<<<<< Updated upstream
 version = "26.63.4"
 source = "git+https://github.com/Alaydriem/amml-modmanager.git?tag=26.63.4#4898976a6fd4579644890e73c8a935f43ba037e8"
 dependencies = [
  "amml-abi",
+=======
+version = "26.70.0"
+dependencies = [
+ "amml-abi 26.70.0",
+ "amml-api 26.70.0",
+>>>>>>> Stashed changes
  "arc-swap",
  "bytemuck",
  "curia",
@@ -71,10 +97,12 @@ dependencies = [
  "png",
  "serde",
  "thiserror",
+ "uuid",
 ]
 
 [[package]]
 name = "amml-abi"
+<<<<<<< Updated upstream
 version = "26.63.4"
 source = "git+https://github.com/Alaydriem/amml.git?tag=26.63.4#fbfce8e0a2a5e711000b846dac172e8eb970615c"
 
@@ -85,6 +113,109 @@ source = "git+https://github.com/Alaydriem/amml.git?tag=26.63.4#fbfce8e0a2a5e711
 dependencies = [
  "amml-abi",
  "thiserror",
+=======
+version = "26.70.0"
+source = "git+https://github.com/Alaydriem/amml.git?tag=26.70.0#928fea898d60ed1b5f97d9c9bc2f38ad8944e291"
+
+[[package]]
+name = "amml-abi"
+version = "26.70.1"
+
+[[package]]
+name = "amml-api"
+version = "26.70.0"
+source = "git+https://github.com/Alaydriem/amml.git?tag=26.70.0#928fea898d60ed1b5f97d9c9bc2f38ad8944e291"
+dependencies = [
+ "amml-abi 26.70.0",
+ "amml-runtime 26.70.0",
+ "thiserror",
+ "windows",
+]
+
+[[package]]
+name = "amml-api"
+version = "26.70.1"
+dependencies = [
+ "amml-abi 26.70.1",
+ "amml-runtime 26.70.1",
+ "thiserror",
+]
+
+[[package]]
+name = "amml-data"
+version = "26.70.0"
+source = "git+https://github.com/Alaydriem/amml.git?tag=26.70.0#928fea898d60ed1b5f97d9c9bc2f38ad8944e291"
+dependencies = [
+ "hcl-rs",
+ "pelite",
+ "thiserror",
+ "xxhash-rust",
+]
+
+[[package]]
+name = "amml-data"
+version = "26.70.1"
+dependencies = [
+ "hcl-rs",
+ "pelite",
+ "thiserror",
+ "xxhash-rust",
+]
+
+[[package]]
+name = "amml-derive"
+version = "26.70.0"
+source = "git+https://github.com/Alaydriem/amml.git?tag=26.70.0#928fea898d60ed1b5f97d9c9bc2f38ad8944e291"
+dependencies = [
+ "amml-data 26.70.0",
+ "clap",
+ "hcl-rs",
+ "iced-x86",
+ "memchr",
+ "pelite",
+ "thiserror",
+ "xxhash-rust",
+]
+
+[[package]]
+name = "amml-derive"
+version = "26.70.1"
+dependencies = [
+ "amml-data 26.70.1",
+ "clap",
+ "hcl-rs",
+ "iced-x86",
+ "memchr",
+ "pelite",
+ "thiserror",
+ "xxhash-rust",
+]
+
+[[package]]
+name = "amml-runtime"
+version = "26.70.0"
+source = "git+https://github.com/Alaydriem/amml.git?tag=26.70.0#928fea898d60ed1b5f97d9c9bc2f38ad8944e291"
+dependencies = [
+ "amml-abi 26.70.0",
+ "amml-data 26.70.0",
+ "amml-derive 26.70.0",
+ "hcl-rs",
+ "thiserror",
+ "xxhash-rust",
+>>>>>>> Stashed changes
+]
+
+[[package]]
+name = "amml-runtime"
+version = "26.70.1"
+dependencies = [
+ "amml-abi 26.70.1",
+ "amml-data 26.70.1",
+ "amml-derive 26.70.1",
+ "hcl-rs",
+ "serde_json",
+ "thiserror",
+ "xxhash-rust",
 ]
 
 [[package]]
@@ -300,6 +431,12 @@ name = "fnv"
 version = "1.0.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
+
+[[package]]
+name = "foldhash"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
 name = "futures-core"
@@ -683,6 +820,8 @@ version = "1.0.154"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
 dependencies = [
+ "foldhash",
+ "indexmap",
  "itoa",
  "memchr",
  "serde",
@@ -876,6 +1015,26 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 
 [[package]]
+<<<<<<< Updated upstream
+=======
+name = "utf8parse"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
+
+[[package]]
+name = "uuid"
+version = "1.29.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
+dependencies = [
+ "getrandom",
+ "js-sys",
+ "wasm-bindgen",
+]
+
+[[package]]
+>>>>>>> Stashed changes
 name = "valuable"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"

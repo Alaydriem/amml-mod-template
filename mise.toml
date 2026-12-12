@@ -48,10 +48,31 @@ flag "--instance <name>" required=#true help="The instance folder under %LOCALAP
 run = '''
 set -e
 [ -n "$LOCALAPPDATA" ] || { echo "LOCALAPPDATA is not set; the instances live under %LOCALAPPDATA%/amml/instances"; exit 1; }
+<<<<<<< Updated upstream
 instance="$LOCALAPPDATA/amml/instances/${usage_instance:?--instance is required}"
+=======
+name="${usage_instance:-}"
+[ -n "$name" ] || { echo "--instance <name> is required"; exit 1; }
+lower() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
+instances="$(cd "$LOCALAPPDATA/amml/instances" 2> /dev/null && pwd -P)" || { echo "no folder $LOCALAPPDATA/amml/instances"; exit 1; }
+instance="$(cd "$instances/$name" 2> /dev/null && pwd -P)" || { echo "no instance folder $instances/$name"; exit 1; }
+[ "$(lower "$(dirname "$instance")")" = "$(lower "$instances")" ] || { echo "refusing $name: it resolves to $instance, which is not a folder of $instances"; exit 1; }
+>>>>>>> Stashed changes
 [ -f "$instance/Minecraft.Windows.exe" ] || { echo "no instance at $instance"; exit 1; }
 target="$instance/mods/amml/@__NAMESPACE__/__MOD__"
 mkdir -p "$target"
 cp -r dist/@__NAMESPACE__/__MOD__/. "$target/"
 echo "installed dist/@__NAMESPACE__/__MOD__ -> $target"
 '''
+
+[tasks.ingame]
+description = "Packages __MOD__ and modmanager and runs them in game on an AMML test instance through amml's mod-neutral runner (mise run ingame-run, see docs/ingame.md in amml); the steps and checks are in scripts/ingame-steps.sh. Passes on 'ingame __MOD__: pass'"
+dir = "{{config_root}}"
+shell = "bash -c"
+usage = '''
+flag "--instance <name>" required=#true help="The test instance folder under %LOCALAPPDATA%/amml/instances"
+flag "--amml <dir>" help="The amml checkout; default: AMML_DIR, else ../amml"
+flag "--modmanager <dir>" help="The modmanager checkout; default: AMML_MODMANAGER_DIR, else ../modmanager"
+flag "--world <level_id>" help="The world folder name under the instance's data_dir; default: the amml-test world"
+'''
+run = "bash scripts/ingame.sh"
