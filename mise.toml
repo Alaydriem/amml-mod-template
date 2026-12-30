@@ -48,16 +48,12 @@ flag "--instance <name>" required=#true help="The instance folder under %LOCALAP
 run = '''
 set -e
 [ -n "$LOCALAPPDATA" ] || { echo "LOCALAPPDATA is not set; the instances live under %LOCALAPPDATA%/amml/instances"; exit 1; }
-<<<<<<< Updated upstream
-instance="$LOCALAPPDATA/amml/instances/${usage_instance:?--instance is required}"
-=======
 name="${usage_instance:-}"
 [ -n "$name" ] || { echo "--instance <name> is required"; exit 1; }
 lower() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
 instances="$(cd "$LOCALAPPDATA/amml/instances" 2> /dev/null && pwd -P)" || { echo "no folder $LOCALAPPDATA/amml/instances"; exit 1; }
 instance="$(cd "$instances/$name" 2> /dev/null && pwd -P)" || { echo "no instance folder $instances/$name"; exit 1; }
 [ "$(lower "$(dirname "$instance")")" = "$(lower "$instances")" ] || { echo "refusing $name: it resolves to $instance, which is not a folder of $instances"; exit 1; }
->>>>>>> Stashed changes
 [ -f "$instance/Minecraft.Windows.exe" ] || { echo "no instance at $instance"; exit 1; }
 target="$instance/mods/amml/@__NAMESPACE__/__MOD__"
 mkdir -p "$target"
